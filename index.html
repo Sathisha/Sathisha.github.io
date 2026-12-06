@@ -15,7 +15,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system
 .bgfx::after{content:"";position:absolute;inset:0;opacity:.5;
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;
   mask-image:linear-gradient(to bottom,#000,transparent 55%);-webkit-mask-image:linear-gradient(to bottom,#000,transparent 55%)}
-main{max-width:960px;margin:0 auto;padding:clamp(36px,7vw,88px) max(5vw,18px) 40px}
+main{max-width:1180px;margin:0 auto;padding:clamp(36px,7vw,88px) max(5vw,18px) 40px}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.04em}
 
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center}
@@ -26,7 +26,6 @@ main{max-width:960px;margin:0 auto;padding:clamp(36px,7vw,88px) max(5vw,18px) 40
 .pulse{width:8px;height:8px;border-radius:50%;background:#18b26b;box-shadow:0 0 0 0 #18b26b88;animation:p 2.4s infinite}
 @keyframes p{70%{box-shadow:0 0 0 8px #18b26b00}100%{box-shadow:0 0 0 0 #18b26b00}}
 h1{font-size:clamp(38px,6.4vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em;margin:0}
-.grad{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .role{font-size:clamp(17px,2.2vw,21px);font-weight:600;margin:10px 0 0;color:var(--mut)}
 .role b{color:var(--ink);font-weight:600}
 
@@ -62,20 +61,42 @@ a.card:hover,a.card:focus-visible{transform:translateY(-4px);border-color:var(--
 .go{position:absolute;top:22px;right:22px;color:var(--mut);transition:transform .18s,color .18s}
 a.card:hover .go{transform:translate(3px,-3px);color:var(--a)}
 
+
+/* two-pane layout: content left, live pages right */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"hero rail" "body rail";column-gap:clamp(28px,4vw,56px);align-items:start}
+.layout>.hero{grid-area:hero}.layout>.body{grid-area:body}.layout>.rail{grid-area:rail}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "rail" "body"}}
+.rail{position:sticky;top:24px;margin-top:4px}
+@media(max-width:980px){.rail{position:static;margin-top:28px}}
+.rail .sh{margin-bottom:12px}
+.live{display:block;padding:18px 18px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--a);margin-bottom:14px}
+.live>a.main{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.live .ico{margin:0;width:40px;height:40px;border-radius:12px}
+.live .ico svg{width:21px;height:21px}
+.live h3{font-size:18px;font-weight:800;margin:0;line-height:1.2}
+.live small{display:block;color:var(--mut);font-size:13px;font-weight:500}
+.live>a.main:hover h3{color:var(--a)}
+.sub{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:2px}
+.sub a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px}
+.sub a::after{content:"→";color:var(--mut);transition:transform .15s}
+.sub a:hover,.sub a:focus-visible{background:color-mix(in srgb,var(--a) 10%,transparent);outline:0}
+.sub a:hover::after{transform:translateX(3px);color:var(--a)}
+.rail .note{font-size:12.5px;color:var(--mut);margin:4px 2px 0}
 footer{margin-top:72px;padding:20px 0 8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--mut);font-size:13.5px}
 footer a{color:inherit}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="bgfx" aria-hidden="true"></div>
-<main>
+<main class="layout">
   <header class="hero">
     <div class="avatar" aria-hidden="true"><span>SN</span></div>
     <div>
       <div class="eyebrow mono"><i class="pulse"></i>SOFTWARE ARCHITECT · BUILDING WITH AI</div>
-      <h1>Hi, I'm <span class="grad">Sathisha</span></h1>
+      <h1>Hi, I'm Sathisha</h1>
       <p class="role"><b>Sr. Staff Software Architect</b> · system design · AI &amp; LLMs</p>
     </div>
   </header>
+  <div class="body">
 
   <div class="intro">
     <div>
@@ -107,26 +128,30 @@ footer a{color:inherit}
     </div>
   </section>
 
-  <section>
-    <div class="sh"><h2>Projects</h2><span class="mono">LIVE ON THIS SITE</span></div>
-    <div class="grid">
-      <a class="card" href="/tools/" style="--a:#e6461f">
-        <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></div>
-        <h3>Tools</h3>
-        <p>Small browser calculators for everyday money questions. Nothing you type leaves your browser.</p>
-        <div class="tags"><span>EMI to tenure</span><span>Gold ornament cost</span></div>
-      </a>
-      <a class="card" href="/quantum-learning-lab/" style="--a:#0aa5a5">
-        <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></div>
-        <h3>Quantum Learning Lab</h3>
-        <p>My quantum computing study notes: an illustrated learning path, an interactive mind map, worked exercises and Python notebooks.</p>
-        <div class="tags"><span>Qubits &amp; gates</span><span>Algorithms</span><span>NumPy · Qiskit</span></div>
-      </a>
-    </div>
-  </section>
+  </div>
 
-  <footer><span>© Sathisha NS</span><span>Plain HTML, hosted on <a href="https://github.com/Sathisha/Sathisha.github.io">GitHub Pages</a></span></footer>
+  <aside class="rail" aria-label="Live pages">
+    <div class="sh"><h2>Live pages</h2><span class="mono">QUICK LINKS</span></div>
+    <div class="live" style="--a:#e6461f">
+      <a class="main" href="/tools/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span><span><h3>Tools</h3><small>Money calculators, all in-browser</small></span></a>
+      <ul class="sub">
+        <li><a href="/tools/emi-tenure/">EMI to tenure</a></li>
+        <li><a href="/tools/gold-ornament/">Gold ornament cost</a></li>
+      </ul>
+    </div>
+    <div class="live" style="--a:#0aa5a5">
+      <a class="main" href="/quantum-learning-lab/"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></span><span><h3>Quantum Learning Lab</h3><small>Quantum computing study notes</small></span></a>
+      <ul class="sub">
+        <li><a href="/quantum-learning-lab/">Learning path</a></li>
+        <li><a href="/quantum-learning-lab/quantum-foundations/course-map.html">Mind map</a></li>
+        <li><a href="/quantum-learning-lab/quantum-foundations/exercises.html">Exercises &amp; answers</a></li>
+        <li><a href="/quantum-learning-lab/quantum-foundations/practice/gates-and-algorithms.html">Python practice</a></li>
+      </ul>
+    </div>
+  </aside>
 </main>
+<div style="max-width:1180px;margin:0 auto;padding:0 max(5vw,18px) 24px">
+  <footer><span>© Sathisha NS</span><span>Plain HTML, hosted on <a href="https://github.com/Sathisha/Sathisha.github.io">GitHub Pages</a></span></footer>
+</div>
+
 </body></html>
