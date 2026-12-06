@@ -1,11 +1,39 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sathisha NS</title>
-<style>body{font:17px/1.6 system-ui,sans-serif;max-width:640px;margin:15vh auto;padding:0 20px;color:#111}a{color:#0a5cff}h1{margin:0 0 8px}</style>
-</head><body>
-<h1>Sathisha NS</h1>
-<ul>
-<li><a href="/tools/">Tools</a> — small browser calculators (EMI to tenure, gold ornament cost)</li>
-<li><a href="https://github.com/Sathisha">GitHub</a></li>
-</ul>
+<meta name="description" content="Projects by Sathisha NS: browser calculators and a quantum computing learning lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mut:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e3e6eb,#252b35);--card:light-dark(#f5f6f8,#161b23)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800;line-height:1.05;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 32px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.card{display:block;padding:22px;border-radius:16px;background:var(--card);border:2px solid transparent;color:inherit;text-decoration:none;transition:border-color .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--accent);outline:0}
+.card .dot{width:36px;height:6px;border-radius:3px;background:var(--accent);margin-bottom:14px}
+.card h2{font-size:21px;font-weight:800;margin:0 0 6px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+footer a{color:inherit}
+</style></head><body>
+<main>
+  <h1>Sathisha NS</h1>
+  <p class="lead">Things I've built and am learning, published as plain web pages.</p>
+  <div class="grid">
+    <a class="card" href="/tools/" style="--accent:#e6261f">
+      <div class="dot"></div>
+      <h2>Tools</h2>
+      <p>Small browser calculators for everyday money questions: EMI to tenure and gold ornament cost.</p>
+    </a>
+    <a class="card" href="/quantum-learning-lab/" style="--accent:#7c3aed">
+      <div class="dot"></div>
+      <h2>Quantum Learning Lab</h2>
+      <p>Study notes for quantum computing: an illustrated learning path, a mind map, exercises with worked answers and Python notebooks.</p>
+    </a>
+  </div>
+  <footer><a href="https://github.com/Sathisha">github.com/Sathisha</a></footer>
+</main>
 </body></html>
