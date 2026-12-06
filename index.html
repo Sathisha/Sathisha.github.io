@@ -1,68 +1,132 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sathisha NS</title>
+<title>Sathisha NS · Software Architect</title>
 <meta name="description" content="Sathisha NS, Sr. Staff Software Architect: system design, AI and LLMs. Projects, tools and learning notes.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mut:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e3e6eb,#252b35);--card:light-dark(#f5f6f8,#161b23)}
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfaf7,#0b0d12);--ink:light-dark(#14161b,#eef0f4);--mut:light-dark(#5d6472,#98a1b1);
+  --line:light-dark(#e6e3dc,#22262f);--card:light-dark(#ffffff,#12151c);--glow1:light-dark(#ffd8c7,#3a1a2c);--glow2:light-dark(#d9dcff,#17224a);
+  --brand:#5b4bff;--brand2:#ff5b3a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
-main{max-width:880px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
-h1{font-size:clamp(32px,5vw,48px);font-weight:800;line-height:1.05;margin:0 0 8px}
-.lead{color:var(--mut);margin:0 0 32px;max-width:60ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-a.card{display:block;padding:22px;border-radius:16px;background:var(--card);border:2px solid transparent;color:inherit;text-decoration:none;transition:border-color .15s}
-a.card:hover,a.card:focus-visible{border-color:var(--accent);outline:0}
-.card .dot{width:36px;height:6px;border-radius:3px;background:var(--accent);margin-bottom:14px}
-.card h2{font-size:21px;font-weight:800;margin:0 0 6px}
-.card p{margin:0;color:var(--mut);font-size:15px}
-footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(600px 420px at 12% -5%,var(--glow1),transparent 70%),radial-gradient(700px 480px at 95% 10%,var(--glow2),transparent 70%)}
+.bgfx::after{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;
+  mask-image:linear-gradient(to bottom,#000,transparent 55%);-webkit-mask-image:linear-gradient(to bottom,#000,transparent 55%)}
+main{max-width:960px;margin:0 auto;padding:clamp(36px,7vw,88px) max(5vw,18px) 40px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.04em}
+
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center}
+.avatar{width:clamp(84px,12vw,116px);aspect-ratio:1;border-radius:28px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:clamp(30px,4.4vw,42px);letter-spacing:-.02em;
+  background:conic-gradient(from 210deg,var(--brand),var(--brand2),#ffb02e,var(--brand));box-shadow:0 18px 40px -18px var(--brand)}
+.avatar span{display:grid;place-items:center;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:24px;background:rgba(10,12,20,.18)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--mut);margin-bottom:6px}
+.pulse{width:8px;height:8px;border-radius:50%;background:#18b26b;box-shadow:0 0 0 0 #18b26b88;animation:p 2.4s infinite}
+@keyframes p{70%{box-shadow:0 0 0 8px #18b26b00}100%{box-shadow:0 0 0 0 #18b26b00}}
+h1{font-size:clamp(38px,6.4vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em;margin:0}
+.grad{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(17px,2.2vw,21px);font-weight:600;margin:10px 0 0;color:var(--mut)}
+.role b{color:var(--ink);font-weight:600}
+
+.intro{margin:clamp(28px,4vw,40px) 0 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:720px){.intro{grid-template-columns:minmax(0,1fr)}}
+.intro p{margin:0 0 12px;font-size:17px;max-width:58ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);transition:transform .15s,border-color .15s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);border-color:var(--brand);outline:0}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn svg{width:18px;height:18px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.stat{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.stat b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:13.5px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:4px 0 0;grid-column:1/-1}
+.chips li{font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+
+section{margin-top:clamp(48px,7vw,80px)}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.sh h2{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.02em;margin:0}
+.sh .mono{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+a.card{position:relative;display:flex;flex-direction:column;padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s}
+a.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--a)}
+a.card:hover,a.card:focus-visible{transform:translateY(-4px);border-color:var(--a);box-shadow:0 22px 40px -26px var(--a);outline:0}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 14%,transparent);color:var(--a);margin-bottom:16px}
+.ico svg{width:24px;height:24px}
+.card h3{font-size:20px;font-weight:800;margin:0 0 6px;letter-spacing:-.01em}
+.card p{margin:0 0 16px;color:var(--mut);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--a) 12%,transparent);color:var(--a)}
+.go{position:absolute;top:22px;right:22px;color:var(--mut);transition:transform .18s,color .18s}
+a.card:hover .go{transform:translate(3px,-3px);color:var(--a)}
+
+footer{margin-top:72px;padding:20px 0 8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--mut);font-size:13.5px}
 footer a{color:inherit}
-.role{font-size:clamp(18px,2.2vw,22px);font-weight:600;margin:0 0 14px}
-.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin:0 0 40px}
-@media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}}
-.about p{margin:0 0 12px;max-width:60ch}
-.about h3{font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;padding:0;list-style:none}
-.chips li{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--card)}
-.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600}
-.links a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;text-decoration-thickness:2px}
-.links a:hover{text-decoration-color:currentColor}
-h2.sec{font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
+<div class="bgfx" aria-hidden="true"></div>
 <main>
-  <h1>Sathisha NS</h1>
-  <p class="role">Sr. Staff Software Architect · AI &amp; LLM · System design</p>
-  <section class="about">
+  <header class="hero">
+    <div class="avatar" aria-hidden="true"><span>SN</span></div>
     <div>
-      <p>I've spent about 20 years designing and building software, with a focus on system design, scalable architectures, cloud and, more recently, AI and large language models.</p>
-      <p>I like driving innovation in software architecture and keeping up with where technology is heading. Outside work I'm always learning something new — right now that's quantum computing — and I value time with family and friends.</p>
-      <div class="links">
-        <a href="https://www.linkedin.com/in/sathishans">LinkedIn</a>
-        <a href="https://github.com/Sathisha">GitHub</a>
-        <a href="https://sathisha.co.in">sathisha.co.in</a>
+      <div class="eyebrow mono"><i class="pulse"></i>SOFTWARE ARCHITECT · BUILDING WITH AI</div>
+      <h1>Hi, I'm <span class="grad">Sathisha</span></h1>
+      <p class="role"><b>Sr. Staff Software Architect</b> · system design · AI &amp; LLMs</p>
+    </div>
+  </header>
+
+  <div class="intro">
+    <div>
+      <p>I've spent about 20 years designing and building software, with a focus on system design, scalable architectures and cloud — and, more recently, AI, LLMs and multi-agent systems.</p>
+      <p>I like driving innovation in software architecture and keeping up with where technology is heading. Right now I'm also learning quantum computing, and publishing my notes as I go.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.linkedin.com/in/sathishans"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4z"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/Sathisha"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.770 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+        <a class="btn" href="https://sathisha.co.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>sathisha.co.in</a>
       </div>
     </div>
-    <div>
-      <h3>Focus areas</h3>
-      <ul class="chips"><li>System design</li><li>AI &amp; LLMs</li><li>Multi-agent systems</li><li>Kubernetes</li><li>Docker</li><li>Cloud &amp; microcloud</li><li>Architecture principles</li></ul>
-      <h3>Open source</h3>
-      <div class="links"><a href="https://github.com/Sathisha/multi-agent-orchestrator">multi-agent-orchestrator</a></div>
+    <div class="stats">
+      <div class="stat"><b>20+</b><span>years building software</span></div>
+      <div class="stat"><b>AI</b><span>LLMs &amp; agentic systems</span></div>
+      <ul class="chips" aria-label="Focus areas"><li>System design</li><li>Multi-agent systems</li><li>MCP</li><li>Kubernetes</li><li>Docker</li><li>Cloud &amp; microcloud</li></ul>
+    </div>
+  </div>
+
+  <section>
+    <div class="sh"><h2>Open source</h2><span class="mono">APACHE-2.0</span></div>
+    <div class="grid">
+      <a class="card" href="https://github.com/Sathisha/multi-agent-orchestrator" style="--a:#5b4bff">
+        <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5l5.5 5.5"/></svg></div>
+        <h3>Multi-Agent Orchestrator</h3>
+        <p>A self-hosted framework to build, orchestrate and deploy AI agents: visual workflows, MCP tools, RAG knowledge bases, RBAC and guardrails, with OpenAI, Anthropic, Gemini and local Ollama models.</p>
+        <div class="tags"><span>Python</span><span>TypeScript</span><span>MCP</span><span>RAG</span><span>Docker</span></div>
+      </a>
     </div>
   </section>
-  <h2 class="sec">Projects</h2>
-  <div class="grid">
-    <a class="card" href="/tools/" style="--accent:#e6261f">
-      <div class="dot"></div>
-      <h2>Tools</h2>
-      <p>Small browser calculators for everyday money questions: EMI to tenure and gold ornament cost.</p>
-    </a>
-    <a class="card" href="/quantum-learning-lab/" style="--accent:#7c3aed">
-      <div class="dot"></div>
-      <h2>Quantum Learning Lab</h2>
-      <p>Study notes for quantum computing: an illustrated learning path, a mind map, exercises with worked answers and Python notebooks.</p>
-    </a>
-  </div>
-  <footer>© Sathisha NS</footer>
+
+  <section>
+    <div class="sh"><h2>Projects</h2><span class="mono">LIVE ON THIS SITE</span></div>
+    <div class="grid">
+      <a class="card" href="/tools/" style="--a:#e6461f">
+        <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></div>
+        <h3>Tools</h3>
+        <p>Small browser calculators for everyday money questions. Nothing you type leaves your browser.</p>
+        <div class="tags"><span>EMI to tenure</span><span>Gold ornament cost</span></div>
+      </a>
+      <a class="card" href="/quantum-learning-lab/" style="--a:#0aa5a5">
+        <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></div>
+        <h3>Quantum Learning Lab</h3>
+        <p>My quantum computing study notes: an illustrated learning path, an interactive mind map, worked exercises and Python notebooks.</p>
+        <div class="tags"><span>Qubits &amp; gates</span><span>Algorithms</span><span>NumPy · Qiskit</span></div>
+      </a>
+    </div>
+  </section>
+
+  <footer><span>© Sathisha NS</span><span>Plain HTML, hosted on <a href="https://github.com/Sathisha/Sathisha.github.io">GitHub Pages</a></span></footer>
 </main>
 </body></html>
