@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sathisha NS</title>
-<meta name="description" content="Projects by Sathisha NS: browser calculators and a quantum computing learning lab.">
+<meta name="description" content="Sathisha NS, Sr. Staff Software Architect: system design, AI and LLMs. Projects, tools and learning notes.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mut:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e3e6eb,#252b35);--card:light-dark(#f5f6f8,#161b23)}
@@ -18,10 +18,39 @@ a.card:hover,a.card:focus-visible{border-color:var(--accent);outline:0}
 .card p{margin:0;color:var(--mut);font-size:15px}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 footer a{color:inherit}
+.role{font-size:clamp(18px,2.2vw,22px);font-weight:600;margin:0 0 14px}
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin:0 0 40px}
+@media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}}
+.about p{margin:0 0 12px;max-width:60ch}
+.about h3{font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;padding:0;list-style:none}
+.chips li{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--card)}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600}
+.links a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;text-decoration-thickness:2px}
+.links a:hover{text-decoration-color:currentColor}
+h2.sec{font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}
 </style></head><body>
 <main>
   <h1>Sathisha NS</h1>
-  <p class="lead">Things I've built and am learning, published as plain web pages.</p>
+  <p class="role">Sr. Staff Software Architect · AI &amp; LLM · System design</p>
+  <section class="about">
+    <div>
+      <p>I've spent about 20 years designing and building software, with a focus on system design, scalable architectures, cloud and, more recently, AI and large language models.</p>
+      <p>I like driving innovation in software architecture and keeping up with where technology is heading. Outside work I'm always learning something new — right now that's quantum computing — and I value time with family and friends.</p>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/sathishans">LinkedIn</a>
+        <a href="https://github.com/Sathisha">GitHub</a>
+        <a href="https://sathisha.co.in">sathisha.co.in</a>
+      </div>
+    </div>
+    <div>
+      <h3>Focus areas</h3>
+      <ul class="chips"><li>System design</li><li>AI &amp; LLMs</li><li>Multi-agent systems</li><li>Kubernetes</li><li>Docker</li><li>Cloud &amp; microcloud</li><li>Architecture principles</li></ul>
+      <h3>Open source</h3>
+      <div class="links"><a href="https://github.com/Sathisha/multi-agent-orchestrator">multi-agent-orchestrator</a></div>
+    </div>
+  </section>
+  <h2 class="sec">Projects</h2>
   <div class="grid">
     <a class="card" href="/tools/" style="--accent:#e6261f">
       <div class="dot"></div>
@@ -34,6 +63,6 @@ footer a{color:inherit}
       <p>Study notes for quantum computing: an illustrated learning path, a mind map, exercises with worked answers and Python notebooks.</p>
     </a>
   </div>
-  <footer><a href="https://github.com/Sathisha">github.com/Sathisha</a></footer>
+  <footer>© Sathisha NS</footer>
 </main>
 </body></html>
